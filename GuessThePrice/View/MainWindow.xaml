@@ -1,0 +1,36 @@
+﻿<Window x:Class="GuessThePrice.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GuessThePrice"
+        xmlns:viewmodel="clr-namespace:GuessThePrice.ViewModel" d:DataContext="{d:DesignInstance Type=viewmodel:GuessThePriceViewModel}"
+        mc:Ignorable="d"
+        Title="Guess The Price" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Label Content="{Binding WinnerText}" HorizontalAlignment="Center" Grid.ColumnSpan="2"/>
+        <Label Content="{Binding MinPrice}" Grid.Row="1" HorizontalAlignment="Center"/>
+        <Label Content="{Binding MaxPrice}" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center"/>
+        <Label Content="{Binding ActualPrice}" Grid.Row="2" Grid.ColumnSpan="2" HorizontalAlignment="Center"/>
+        <Button Command="{Binding NextRoundCommand}" Content="Next round" Grid.Row="3" Grid.ColumnSpan="2" IsEnabled="{Binding IsNextRoundEnabled}" MaxWidth="200" MaxHeight="50"/>
+        <StackPanel Grid.Row="4" HorizontalAlignment="Center">
+            <Label Content="Opponent's guess:"/>
+            <Label Content="{Binding OpPriceGuess}"/>
+        </StackPanel>
+        <StackPanel Grid.Row="4" Grid.Column="1">
+            <TextBox Text="{Binding PlayerPriceGuess}" MinHeight="30" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+            <Button Command="{Binding PlayerGuessCommand}" Content="Make Guess" MinHeight="30"/>
+        </StackPanel>
+    </Grid>
+</Window>
